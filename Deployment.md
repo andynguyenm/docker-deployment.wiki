@@ -17,20 +17,20 @@ By SSH:
 
 ```
 cd ~
-git clone git@gitlab.com:choin/cin_choin.git
+git clone git@gitlab.com:your_project/your_repo.git
 ```
 
 By HTTP:
 
 ```
 cd ~
-git clone https://gitlab.com/choin/cin_choin.git
+git clone https://gitlab.com/your_repo
 ```
 
-Move into the `cin_choin` directory:
+Move into the `your_repo` directory:
 
 ```
-cd ~/cin_choin
+cd ~/your_repo
 ```
 
 Use Docker's composer image to mount the directories that you will need for your Laravel project and avoid the overhead of installing Composer globally:
@@ -45,7 +45,7 @@ As a final step, though, we will make a copy of the .env.example file that Larav
 ```
 cp .env.example .env
 ```
-Update content with [.env](https://gitlab.com/choin/cin_choin/wikis/.env) file.
+Update content with [.env](https://gitlab.com/your_repo/wikis/.env) file.
 
 
 With all of your services defined in your docker-compose file, you just need to issue a single command to start all of the containers, create the volumes, and set up and connect the networks:
@@ -61,13 +61,13 @@ docker ps
 You will see the following output with details about your app, webserver, and db containers:
 
 ```
-af9263a4718d        f0e5012a5123        "/entrypoint.sh"         7 days ago          Up 14 minutes       0.0.0.0:3080->80/tcp                choin_web_1
-a23300567869        mysql:5.7           "docker-entrypoint.s…"   7 days ago          Up 14 minutes       33060/tcp, 0.0.0.0:3006->3306/tcp   choin_db_1
+af9263a4718d        f0e5012a5123        "/entrypoint.sh"         7 days ago          Up 14 minutes       0.0.0.0:3080->80/tcp                your_project_web_1
+a23300567869        mysql:5.7           "docker-entrypoint.s…"   7 days ago          Up 14 minutes       33060/tcp, 0.0.0.0:3006->3306/tcp   your_project_db_1
 ```
 Next, set the application key for the Laravel application with the php artisan key:generate command. This command will generate a key and copy it to your .env file, ensuring that your user sessions and encrypted data remain secure:
 
 ```
-docker-compose exec choin_web_1 php artisan key:generate
+docker-compose exec your_project_web_1 php artisan key:generate
 ```
 
 You now have the environment settings required to run your application. To cache these settings into a file, which will boost your application's load speed, run:
@@ -81,21 +81,21 @@ docker-compose exec app php artisan config:cache
 First, test the connection to MySQL by running the Laravel artisan migrate command, which creates a migrations table in the database from inside the container:
 
 ```
-docker-compose exec choin_web_1 php artisan notifications:table
+docker-compose exec your_project_web_1 php artisan notifications:table
 
-docker-compose exec choin_web_1 php artisan migrate
+docker-compose exec your_project_web_1 php artisan migrate
 ```
 
 To generate configuration data, we using seeder:
 
 ```
-docker-compose exec choin_web_1 php artisan db:seed --class=DummyDataSeeder
+docker-compose exec your_project_web_1 php artisan db:seed --class=DummyDataSeeder
 ```
 
 Last step, we must be change owner of `storage` folder to server user.
 
 ```
-ocker-compose exec choin_web_1 chown -R www-data:www-data storage
+ocker-compose exec your_project_web_1 chown -R www-data:www-data storage
 ```
 
 With your Laravel application in place, you are ready for further development and experimentation.
@@ -125,12 +125,6 @@ ln -s your_absolute_path/user/ application_path/public/user
 
 ln -s your_absolute_path/comment/ application_path/public/comment
 
-ln -s your_absolute_path/messageFile/ application_path/public/messageFile
-
-ln -s /Users/nguyennghia/Workspaces/Projects/Sudobo/choin/resources/assets/frontend/images/ public/images
-
-ln -s /Users/nguyennghia/Workspaces/Projects/Sudobo/choin/resources/fonts/sfpro public/css/fonts/sfpro
-
 ```
 
 # Chat setup
@@ -147,8 +141,6 @@ Setup server:
 
 •	Step 3: Khởi tạo laravel-echo-server
 `laravel-echo-server init`
-![Screen_Recording_2019-06-28_at_4.56.32_PM](uploads/e90902912de67c227880b9816b532ae8/Screen_Recording_2019-06-28_at_4.56.32_PM.mov)
-
 •	Step 4: Chạy laravel-echo-server
 `laravel-echo-server start`
 
